@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "python-template"
+version = "0.1.0"
+description = "A minimal, professional baseline for Python projects."
+authors = ["DoubleCheck IT"]
+readme = "README.md"
+packages = [{ include = "app", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+ruff = "^0.6.0"
+
+[tool.pytest.ini_options]
+testpaths = ["src/app/tests"]
+addopts = "-q"
+pythonpath = ["src"]

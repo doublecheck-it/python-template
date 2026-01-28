@@ -1,0 +1,16 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    container_name: python-template-dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace:cached
+    environment:
+      - PYTHONPATH=/workspace/src
+      # Poetry venv inside project => /workspace/.venv
+      - POETRY_VIRTUALENVS_IN_PROJECT=true
+      - POETRY_NO_INTERACTION=1
+    tty: true
+    stdin_open: true

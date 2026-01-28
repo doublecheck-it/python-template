@@ -1,0 +1,6 @@
+# Direnv configuration template
+# Copy this to .envrc and customize as needed
+
+# Additional environment variables
+# Add any custom variables your project needs below
+export IMAGE_NAME=container_image
