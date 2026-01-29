@@ -1,12 +1,12 @@
 services:
-  dev:
+  devcontainer:
     build:
       context: .
       dockerfile: dev.Dockerfile
-    container_name: python-template-dev
+    container_name: ${DEV_CONTAINER_NAME:-dev-container}
     working_dir: /workspace
     volumes:
-      - ..:/workspace:cached
+      - ../../:/workspace:cached
     environment:
       - PYTHONPATH=/workspace/src
       # Poetry venv inside project => /workspace/.venv

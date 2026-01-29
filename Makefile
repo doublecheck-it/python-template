@@ -2,7 +2,8 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 include make/setup.mk
-include make/dev.mk
+include make/dev-container.mk
+include make/development.mk
 include make/qa.mk
 include make/sec.mk
 
