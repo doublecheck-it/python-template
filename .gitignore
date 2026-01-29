@@ -1,4 +1,5 @@
 .devcontainer
+!dev/setup/.devcontainer/
 .envrc
 .env
 

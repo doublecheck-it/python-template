@@ -2,8 +2,11 @@
 # Copy this to .envrc and customize as needed
 export APPLICATION_IMAGE_NAME=application_image
 
+export HOST_VENV=.venv
+
 export USE_DEV_CONTAINER=1
 export DEV_CONTAINER_NAME=dev-container
+export DEV_CONTAINER_VENV=.devcontainer/.venv
 
 # Additional environment variables
 # Add any custom variables your project needs below

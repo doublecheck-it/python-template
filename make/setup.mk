@@ -12,7 +12,7 @@ setup-poetry: # Install poetry package manager in venv
 
 install-deps: # Install dependencies with poetry
 	$(RUN) $(VENV)/bin/poetry install
-	
+
 setup-envrc: # Create .envrc from template (for direnv)
 	@if [ ! -f .envrc ]; then \
 		cp $(SETUP_DIR)/.envrc_template .envrc; \
@@ -45,6 +45,11 @@ setup-devcontainer: # Create .devcontainer dir and config
 		echo ".devcontainer already exists"; \
 	fi
 
+setup-pre-commit: # Setup pre-commit (on the host) via the .venv
+	python3 -m venv $(HOST_VENV)
+	$(HOST_VENV)/bin/pip install --upgrade pip pre-commit
+	$(HOST_VENV)/bin/pre-commit install
+
 setup: ## Setup dev environment inside devcontainer
 	$(MAKE) setup-devcontainer USE_DEV_CONTAINER=1
 	$(MAKE) dev-up
@@ -53,7 +58,7 @@ setup: ## Setup dev environment inside devcontainer
 setup-no-devcontainer: ## Setup dev environment on host
 	$(MAKE) _setup USE_DEV_CONTAINER=0
 
-_setup: setup-venv setup-poetry setup-envrc setup-env install-deps
+_setup: setup-venv setup-poetry setup-envrc setup-env install-deps setup-pre-commit
 	@echo ""
 	@echo "Local environment ready!"
 	@echo ""
