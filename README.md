@@ -47,7 +47,7 @@ High-level structure:
 - `docs/` — architecture notes, runbooks, decision records
 - TBD
 
-This separation keeps the core portable and avoids coupling everything to a specific runtime. 
+This separation keeps the core portable and avoids coupling everything to a specific runtime.
 
 ---
 
@@ -55,4 +55,3 @@ This separation keeps the core portable and avoids coupling everything to a spec
 TBD
 
 ### Setup
-

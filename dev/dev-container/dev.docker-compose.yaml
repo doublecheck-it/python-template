@@ -3,6 +3,7 @@ services:
     build:
       context: .
       dockerfile: dev.Dockerfile
+    user: "devuser"
     container_name: ${DEV_CONTAINER_NAME:-dev-container}
     working_dir: /workspace
     volumes:

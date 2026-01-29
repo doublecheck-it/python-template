@@ -8,12 +8,12 @@ app-up: ## Run the application in detached mode
 	docker compose -f $(APP_COMPOSE) up -d --build
 
 app-down: ## Stop the application
-	docker compose -f $(APP_COMPOSE) down 
+	docker compose -f $(APP_COMPOSE) down
 
 app-run: ## Run the application
 	docker compose -f $(APP_COMPOSE) up --build
-	
+
 app-logs: ## Show logs of the running application
 	docker compose -f $(APP_COMPOSE) logs -f
 
-.PHONY: poetry-install app-up app-down app-run app-logs 
+.PHONY: poetry-install app-up app-down app-run app-logs
