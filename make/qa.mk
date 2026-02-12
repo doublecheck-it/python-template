@@ -1,20 +1,15 @@
 ## Quality Assurance Makefile.
-
-DEV_COMPOSE := docker/docker-compose.yml
-DEV_SERVICE := dev
-
-define DEV_RUN
-docker compose -f $(DEV_COMPOSE) run --rm $(DEV_SERVICE) bash -lc "$(1)"
-endef
+include make/common.mk
 
 .PHONY: fmt lint test qa
+
 fmt: ## Format codebase
-	$(call DEV_RUN,poetry run ruff format .)
+	$(RUN) $(POETRY) run ruff format .
 
 lint: ## Lint codebase
-	$(call DEV_RUN,poetry run ruff check .)
+	$(RUN) $(POETRY) run ruff check .
 
 test: ## Run tests
-	$(call DEV_RUN,poetry run pytest -q)
+	$(RUN) $(POETRY) run pytest -q
 
 qa: fmt lint test

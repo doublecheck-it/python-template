@@ -1,3 +1,7 @@
+.devcontainer
+.envrc
+.env
+
 # Ignore secrets directory to prevent accidental commits
 secrets/
 *.secret
@@ -5,11 +9,7 @@ secrets/
 *.key
 *.pem
 
-# Other common patterns
-.env*
-!.env_template
 ### Python template
-
 .idea/
 .vscode/
 # Byte-compiled / optimized / DLL files
